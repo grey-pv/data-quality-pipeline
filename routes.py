@@ -9,6 +9,18 @@ import io
 bp = Blueprint('main', __name__)
 
 
+@bp.route('/')
+def index():
+    return jsonify({
+        "project": "Data Quality Pipeline",
+        "endpoints": {
+            "POST /upload": "Upload a CSV file for quality analysis",
+            "GET /runs": "List all analysis runs",
+            "GET /runs/<id>": "Get details of a specific run"
+        }})
+
+
+
 
 @bp.route('/upload', methods=['POST'])
 def upload():
